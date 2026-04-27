@@ -1,0 +1,60 @@
+<zk>
+<window apply="org.zkoss.bind.BindComposer"
+ viewModel="@id('vm') @init('com.iispl.viewmodel.DashboardViewModel')"
+ 
+ width="100%" height="100%">
+
+<hlayout width="100%">
+
+<!-- Sidebar -->
+<vlayout width="200px" style="background:#1e2a38;color:white">
+    <label value="Bank App" style="padding:10px;font-weight:bold"/>
+    <button label="Account" onClick="@command('nav',p='account')"/>
+    <button label="Balance" onClick="@command('nav',p='balance')"/>
+    <button label="Deposit" onClick="@command('nav',p='deposit')"/>
+    <button label="Transactions" onClick="@command('nav',p='txn')"/>
+</vlayout>
+
+<!-- Content -->
+<vlayout width="100%" style="padding:20px">
+
+<vlayout visible="@load(vm.page eq 'account')">
+    <label value="Name:"/>
+    <label value="@load(vm.account.name)"/>
+    <label value="Account:"/>
+    <label value="@load(vm.account.accountNumber)"/>
+</vlayout>
+
+<vlayout visible="@load(vm.page eq 'balance')">
+    <label value="Balance:"/>
+    <label value="@load(vm.account.balance)"/>
+</vlayout>
+
+<vlayout visible="@load(vm.page eq 'deposit')">
+    <doublebox value="@bind(vm.amount)" placeholder="Enter amount"/>
+    <button label="Deposit" onClick="@command('deposit')"/>
+    <button label="Withdraw" onClick="@command('withdraw')"/>
+</vlayout>
+
+<vlayout visible="@load(vm.page eq 'txn')">
+    <listbox model="@load(vm.transactions)">
+        <listhead>
+            <listheader label="Type"/>
+            <listheader label="Amount"/>
+            <listheader label="Status"/>
+        </listhead>
+        <template name="model">
+            <listitem>
+                <listcell label="@load(each.type)"/>
+                <listcell label="@load(each.amount)"/>
+                <listcell label="@load(each.status)"/>
+            </listitem>
+        </template>
+    </listbox>
+</vlayout>
+
+</vlayout>
+
+</hlayout>
+</window>
+</zk>

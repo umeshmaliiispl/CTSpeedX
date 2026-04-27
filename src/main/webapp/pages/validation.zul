@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk>
+<vlayout sclass="main-content">
+
+    <label value="Check Balance" sclass="page-title"/>
+
+    <separator height="12px"/>
+
+    <vlayout sclass="card">
+
+        <label value="Current Balance" sclass="card-title"/>
+        <label value="@load(vm.accountNumberLabel)" sclass="card-sub"/>
+
+        <!-- Balance Card -->
+        <hlayout sclass="balance-blue-card" width="100%"
+                 style="align-items:center; gap:16px;">
+
+            <!-- Rupee Icon -->
+            <div style="background:rgba(255,255,255,0.2);
+                        border-radius:50%;
+                        width:48px; height:48px;
+                        display:flex; align-items:center; justify-content:center;">
+                <label value="₹"
+                       style="color:white; font-size:22px; font-weight:700;"/>
+            </div>
+
+            <!-- Balance Text -->
+            <vlayout>
+                <label value="Available Balance" sclass="balance-label"/>
+                
+                <label value="@load(vm.formattedBalance)" 
+                       sclass="balance-amount"/>
+            </vlayout>
+
+            <hlayout hflex="1"/>
+
+        </hlayout>
+
+    </vlayout>
+
+</vlayout>
+</zk>

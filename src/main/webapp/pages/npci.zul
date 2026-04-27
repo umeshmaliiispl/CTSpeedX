@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk>
+<vlayout sclass="main-content">
+
+    <label value="Deposit" sclass="page-title"/>
+
+    <separator height="12px"/>
+
+    <vlayout sclass="card">
+
+        <label value="Make a Deposit" sclass="card-title"/>
+        <label value="Add funds to your account" sclass="card-sub"/>
+
+        <separator height="12px"/>
+
+        <!-- Depositor Name -->
+        <vlayout>
+            <label value="Name of Depositor" sclass="form-label"/>
+            <textbox value="@bind(vm.depositorName)"
+                     placeholder="Enter depositor name"
+                     sclass="form-input"
+                     width="100%"
+                     constraint="no empty"/>
+        </vlayout>
+
+        <separator height="12px"/>
+
+        <!-- Amount -->
+        <vlayout>
+            <label value="Amount" sclass="form-label"/>
+            <textbox value="@bind(vm.amountStr)"
+                     placeholder="Enter amount"
+                     sclass="form-input"
+                     width="100%"
+                     constraint="/^[0-9,]*$/ : Only numbers allowed"/>
+        </vlayout>
+
+        <separator height="16px"/>
+
+        <button label="Deposit"
+                sclass="primary-btn"
+                disabled="@load(empty vm.amountStr)"
+                onClick="@command('deposit')"/>
+
+    </vlayout>
+
+</vlayout>
+</zk>

@@ -1,0 +1,91 @@
+<zk>
+<vlayout sclass="main-content">
+
+    <label value="My Transactions" sclass="page-title"/>
+
+    <vlayout sclass="txn-outer" width="100%">
+
+        <label value="Transaction History" sclass="card-title"/>
+        <label value="View all your transactions with filters" sclass="card-sub"/>
+
+        <separator height="16px"/>
+
+        <!-- FILTERS -->
+        <hlayout spacing="8px">
+            <button label="All"
+                sclass="@load(vm.filter eq 'All' ? 'filter-active' : 'filter-btn')"
+                onClick="@command('filter',type='All')"/>
+
+            <button label="Deposit"
+                sclass="@load(vm.filter eq 'Deposit' ? 'filter-active' : 'filter-btn')"
+                onClick="@command('filter',type='Deposit')"/>
+
+            <button label="Withdraw"
+                sclass="@load(vm.filter eq 'Withdraw' ? 'filter-active' : 'filter-btn')"
+                onClick="@command('filter',type='Withdraw')"/>
+
+            <button label="Success"
+                sclass="@load(vm.filter eq 'Success' ? 'filter-active' : 'filter-btn')"
+                onClick="@command('filter',type='Success')"/>
+
+            <button label="Failed"
+                sclass="@load(vm.filter eq 'Failed' ? 'filter-active' : 'filter-btn')"
+                onClick="@command('filter',type='Failed')"/>
+
+            <button label="Pending"
+                sclass="@load(vm.filter eq 'Pending' ? 'filter-active' : 'filter-btn')"
+                onClick="@command('filter',type='Pending')"/>
+        </hlayout>
+
+        <separator height="10px"/>
+
+        <!-- TRANSACTION LIST -->
+        <vlayout children="@load(vm.filteredTransactions)">
+
+            <template name="children" var="txn">
+
+                <hlayout sclass="txn-card" width="100%" style="align-items:center;">
+
+                    <!-- ICON -->
+                    <div style="@load(txn.transactionType eq 'Deposit' ?
+                        'background:#dcfce7;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;margin-right:14px;' :
+                        'background:#fee2e2;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;margin-right:14px;')">
+
+                        <label value="@load(txn.transactionType eq 'Deposit' ? '⬇' : '⬆')"
+                               style="@load(txn.transactionType eq 'Deposit' ?
+                               'color:#16a34a;font-size:16px;' :
+                               'color:#dc2626;font-size:16px;')"/>
+                    </div>
+
+                    <!-- DETAILS -->
+                    <vlayout>
+                        <label value="@load(txn.transactionType)" sclass="txn-type-label"/>
+                        <label value="@load(vm.account.accountHolderName)" sclass="txn-name-label"/>
+                        <label value="@load(vm.formatDate(txn.transactionTimestamp))" sclass="txn-date-label"/>
+                    </vlayout>
+
+                    <hlayout hflex="1"/>
+
+                    <!-- RIGHT -->
+                    <vlayout style="align-items:flex-end; gap:6px;">
+
+                        <label value="@load(txn.transactionStatus)"
+                               sclass="@load(txn.transactionStatus eq 'Success' ? 'badge-success' :
+                                             txn.transactionStatus eq 'Failed' ? 'badge-failed' :
+                                             'badge-pending')"/>
+
+                        <label value="@load(vm.formatSignedAmount(txn))"
+                               sclass="@load(txn.transactionType eq 'Deposit' ? 'amount-credit' : 'amount-debit')"/>
+
+                    </vlayout>
+
+                </hlayout>
+
+            </template>
+
+        </vlayout>
+
+    </vlayout>
+
+</vlayout>
+</zk>
