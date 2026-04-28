@@ -1,0 +1,131 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #eef2f7;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(to right, #2d6cdf, #1e4db7);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* SIDEBAR */
+.sidebar-item {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 8px;
+}
+
+.sidebar-item.active {
+    border: 2px solid #2d6cdf;
+    background: #f0f6ff;
+}
+
+/* INPUT */
+.z-textbox, .z-datebox-input {
+    border-radius: 8px !important;
+    padding: 8px;
+}
+
+/* BUTTONS */
+.btn-primary {
+    background: #16a34a;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+.btn-blue {
+    background: #2d6cdf;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+.btn-light {
+    background: #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+
+
+
+
+/* ONLY PAGE 2 */
+.page2 {
+    background: #eef2f7;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* CARD */
+.page2 .card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* SIDEBAR */
+.page2 .sidebar-item {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 8px;
+}
+
+.page2 .sidebar-item.active {
+    border: 2px solid #2d6cdf;
+    background: #f0f6ff;
+}
+
+/* INPUT */
+.page2 .z-textbox,
+.page2 .z-datebox-input {
+    border-radius: 8px !important;
+    padding: 8px;
+}
+
+/* BUTTONS */
+.page2 .btn-primary {
+    background: #16a34a;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+.page2 .btn-blue {
+    background: #2d6cdf;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+.page2 .btn-light {
+    background: #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+
+.page-validation .card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+
+
+

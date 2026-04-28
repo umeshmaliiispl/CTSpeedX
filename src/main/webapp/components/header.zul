@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk>
+    <hlayout style="background:#2d6cdf;color:white;padding:12px;">
+        
+        <label value="🏦 CTSpeedX"
+               style="font-size:18px;font-weight:bold;color:white;"/>
+
+        <space hflex="1"/>
+
+        <!-- IMPORTANT: & replaced with &amp; -->
+        <label value="Fast &amp; Secure Cheque Processing System"
+               style="color:white;"/>
+
+    </hlayout>
+</zk>

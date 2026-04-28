@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk>
+
+    <vlayout width="250px" sclass="card">
+
+        <label value="Cheque List"
+               style="font-weight:bold;font-size:16px;"/>
+
+        <separator/>
+
+        <listbox height="200px">
+            <listitem label="Cheque 1"/>
+            <listitem label="Cheque 2"/>
+            <listitem label="Cheque 3"/>
+            <listitem label="Cheque 4"/>
+            <listitem label="Cheque 5"/>
+        </listbox>
+
+        <separator/>
+
+        <label value="Progress: 0 / 5"/>
+
+    </vlayout>
+
+</zk>

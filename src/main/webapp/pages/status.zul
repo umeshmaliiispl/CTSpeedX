@@ -1,0 +1,51 @@
+<zk>
+    <window apply="com.iispl.controllers.pages.StatusController">
+
+        <include src="/components/header.zul"/>
+        <include src="/components/workflow-stepper.zul"/>
+
+        <vlayout sclass="card" style="margin:20px;">
+            
+            <label value="Final Status" style="font-size:18px;font-weight:bold"/>
+            <label value="Batch Processing Completed Successfully"/>
+
+            <separator/>
+
+            <hlayout spacing="20px">
+                <label value="Cleared: 4"/>
+                <label value="Failed: 0"/>
+                <label value="Rejected: 1"/>
+            </hlayout>
+
+            <separator/>
+
+            <listbox>
+                <listhead>
+                    <listheader label="Cheque"/>
+                    <listheader label="Amount"/>
+                    <listheader label="Status"/>
+                </listhead>
+
+                <listitem>
+                    <listcell label="Cheque 1"/>
+                    <listcell label="₹5000"/>
+                    <listcell label="Cleared"/>
+                </listitem>
+
+                <listitem>
+                    <listcell label="Cheque 2"/>
+                    <listcell label="₹7000"/>
+                    <listcell label="Rejected"/>
+                </listitem>
+            </listbox>
+
+            <separator/>
+
+            <button id="restartBtn"
+                    label="Process New Batch"
+                    sclass="btn-primary"/>
+
+        </vlayout>
+
+    </window>
+</zk>
