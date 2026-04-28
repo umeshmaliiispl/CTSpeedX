@@ -1,42 +1,41 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <zk>
-<vlayout sclass="main-content">
 
-    <label value="Check Balance" sclass="page-title"/>
+<style src="/css/style.css"/>
 
-    <separator height="12px"/>
+<window apply="com.iispl.controllers.pages.ValidationController">
 
-    <vlayout sclass="card">
+    <include src="/components/header.zul"/>
+    <include src="/components/workflow-stepper.zul"/>
 
-        <label value="Current Balance" sclass="card-title"/>
-        <label value="@load(vm.accountNumberLabel)" sclass="card-sub"/>
+    <hlayout spacing="30px" style="margin:30px;">
 
-        <!-- Balance Card -->
-        <hlayout sclass="balance-blue-card" width="100%"
-                 style="align-items:center; gap:16px;">
+        <vlayout width="260px" sclass="card">
+            <label value="Cheque Queue"/>
+            <separator/>
+            <progressmeter id="progress" width="100%"/>
+            <label id="summaryLbl"/>
+            <label value="⚠ Mandatory Review" style="color:red"/>
+        </vlayout>
 
-            <!-- Rupee Icon -->
-            <div style="background:rgba(255,255,255,0.2);
-                        border-radius:50%;
-                        width:48px; height:48px;
-                        display:flex; align-items:center; justify-content:center;">
-                <label value="₹"
-                       style="color:white; font-size:22px; font-weight:700;"/>
-            </div>
+        <vlayout sclass="card" width="900px">
 
-            <!-- Balance Text -->
-            <vlayout>
-                <label value="Available Balance" sclass="balance-label"/>
-                
-                <label value="@load(vm.formattedBalance)" 
-                       sclass="balance-amount"/>
-            </vlayout>
+            <listbox id="chequeTable">
+                <listhead>
+                    <listheader label="#"/>
+                    <listheader label="Cheque No"/>
+                    <listheader label="Account"/>
+                    <listheader label="Amount"/>
+                    <listheader label="Decision"/>
+                    <listheader label="Status"/>
+                </listhead>
+            </listbox>
 
-            <hlayout hflex="1"/>
+            <button id="approveBtn" label="Approve Batch"/>
+            <label id="warningLbl" style="color:red"/>
 
-        </hlayout>
+        </vlayout>
 
-    </vlayout>
+    </hlayout>
 
-</vlayout>
+</window>
 </zk>

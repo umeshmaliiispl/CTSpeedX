@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk>
+
+    <hlayout spacing="20px" style="margin:15px; text-align:center;">
+
+        <label value="1. Cheque Entry" style="color:green;font-weight:bold;"/>
+        <label value="→"/>
+
+        <label value="2. Validation"/>
+        <label value="→"/>
+
+        <label value="3. Batch"/>
+        <label value="→"/>
+
+        <label value="4. NPCI"/>
+        <label value="→"/>
+
+        <label value="5. Final Status"/>
+
+    </hlayout>
+
+</zk>

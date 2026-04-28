@@ -1,35 +1,41 @@
 package com.iispl.entity;
 
-import java.time.LocalDateTime;
+public class Batch {
+	private int id;
+	private String batchId;
+	private int totalCheques;
+	private double totalAmount;
+	private String status;
 
-public final class Batch {
-
-	private final String transactionType;
-	private final double transactionAmount;
-	private final String transactionStatus;
-	private final LocalDateTime transactionTimestamp;
-
-	public Batch(String transactionType, double transactionAmount, String transactionStatus) {
-		this.transactionType = transactionType;
-		this.transactionAmount = transactionAmount;
-		this.transactionStatus = transactionStatus;
-		this.transactionTimestamp = LocalDateTime.now();
+	public String getBatchId() {
+		return batchId;
 	}
 
-
-	public String getTransactionType() {
-		return transactionType;
+	public void setBatchId(String batchId) {
+		this.batchId = batchId;
 	}
 
-	public double getTransactionAmount() {
-		return transactionAmount;
+	public int getTotalCheques() {
+		return totalCheques;
 	}
 
-	public String getTransactionStatus() {
-		return transactionStatus;
+	public void setTotalCheques(int totalCheques) {
+		this.totalCheques = totalCheques;
 	}
 
-	public LocalDateTime getTransactionTimestamp() {
-		return transactionTimestamp;
+	public double getTotalAmount() {
+		return totalAmount;
+	}
+
+	public void setTotalAmount(double totalAmount) {
+		this.totalAmount = totalAmount;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
 	}
 }

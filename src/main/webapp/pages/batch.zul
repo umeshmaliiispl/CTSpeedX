@@ -1,91 +1,64 @@
 <zk>
-<vlayout sclass="main-content">
 
-    <label value="My Transactions" sclass="page-title"/>
+    <style src="/css/style.css"/>
 
-    <vlayout sclass="txn-outer" width="100%">
+    <window apply="com.iispl.controllers.pages.BatchController">
 
-        <label value="Transaction History" sclass="card-title"/>
-        <label value="View all your transactions with filters" sclass="card-sub"/>
+        <include src="/components/header.zul"/>
+        <include src="/components/workflow-stepper.zul"/>
 
-        <separator height="16px"/>
+        <vlayout sclass="card" style="margin:20px;">
 
-        <!-- FILTERS -->
-        <hlayout spacing="8px">
-            <button label="All"
-                sclass="@load(vm.filter eq 'All' ? 'filter-active' : 'filter-btn')"
-                onClick="@command('filter',type='All')"/>
+            <label value="Batch Creation"
+                   style="font-size:18px;font-weight:bold"/>
 
-            <button label="Deposit"
-                sclass="@load(vm.filter eq 'Deposit' ? 'filter-active' : 'filter-btn')"
-                onClick="@command('filter',type='Deposit')"/>
+            <label value="All cheques grouped into batch successfully"/>
 
-            <button label="Withdraw"
-                sclass="@load(vm.filter eq 'Withdraw' ? 'filter-active' : 'filter-btn')"
-                onClick="@command('filter',type='Withdraw')"/>
+            <separator/>
 
-            <button label="Success"
-                sclass="@load(vm.filter eq 'Success' ? 'filter-active' : 'filter-btn')"
-                onClick="@command('filter',type='Success')"/>
+            <label id="batchIdLbl"/>
+            <label id="totalCountLbl"/>
+            <label id="totalAmountLbl"/>
 
-            <button label="Failed"
-                sclass="@load(vm.filter eq 'Failed' ? 'filter-active' : 'filter-btn')"
-                onClick="@command('filter',type='Failed')"/>
+            <separator/>
 
-            <button label="Pending"
-                sclass="@load(vm.filter eq 'Pending' ? 'filter-active' : 'filter-btn')"
-                onClick="@command('filter',type='Pending')"/>
-        </hlayout>
+            <label value="Cheque Details"/>
 
-        <separator height="10px"/>
+            <listbox id="chequeTable" width="100%">
+                <listhead>
+                    <listheader label="#"/>
+                    <listheader label="Cheque No"/>
+                    <listheader label="Account"/>
+                    <listheader label="Payee"/>
+                    <listheader label="Amount"/>
+                </listhead>
 
-        <!-- TRANSACTION LIST -->
-        <vlayout children="@load(vm.filteredTransactions)">
+                <template name="model">
+                    <listitem>
+                        <listcell label="${forEachStatus.index + 1}"/>
+                        <listcell label="${each.chequeNo}"/>
+                        <listcell label="${each.accountNo}"/>
+                        <listcell label="${each.payeeName}"/>
+                        <listcell label="${each.amount}"/>
+                    </listitem>
+                </template>
+            </listbox>
 
-            <template name="children" var="txn">
+            <separator/>
 
-                <hlayout sclass="txn-card" width="100%" style="align-items:center;">
+            <hlayout spacing="10px">
 
-                    <!-- ICON -->
-                    <div style="@load(txn.transactionType eq 'Deposit' ?
-                        'background:#dcfce7;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;margin-right:14px;' :
-                        'background:#fee2e2;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;margin-right:14px;')">
+                <button label="Previous"
+                        onClick='Executions.sendRedirect("/pages/validation.zul")'/>
 
-                        <label value="@load(txn.transactionType eq 'Deposit' ? '⬇' : '⬆')"
-                               style="@load(txn.transactionType eq 'Deposit' ?
-                               'color:#16a34a;font-size:16px;' :
-                               'color:#dc2626;font-size:16px;')"/>
-                    </div>
+                <button id="nextBtn"
+                        label="Create Batch &amp; Continue"
+                        sclass="btn-blue"/>
 
-                    <!-- DETAILS -->
-                    <vlayout>
-                        <label value="@load(txn.transactionType)" sclass="txn-type-label"/>
-                        <label value="@load(vm.account.accountHolderName)" sclass="txn-name-label"/>
-                        <label value="@load(vm.formatDate(txn.transactionTimestamp))" sclass="txn-date-label"/>
-                    </vlayout>
-
-                    <hlayout hflex="1"/>
-
-                    <!-- RIGHT -->
-                    <vlayout style="align-items:flex-end; gap:6px;">
-
-                        <label value="@load(txn.transactionStatus)"
-                               sclass="@load(txn.transactionStatus eq 'Success' ? 'badge-success' :
-                                             txn.transactionStatus eq 'Failed' ? 'badge-failed' :
-                                             'badge-pending')"/>
-
-                        <label value="@load(vm.formatSignedAmount(txn))"
-                               sclass="@load(txn.transactionType eq 'Deposit' ? 'amount-credit' : 'amount-debit')"/>
-
-                    </vlayout>
-
-                </hlayout>
-
-            </template>
+            </hlayout>
 
         </vlayout>
 
-    </vlayout>
+    </window>
 
-</vlayout>
 </zk>

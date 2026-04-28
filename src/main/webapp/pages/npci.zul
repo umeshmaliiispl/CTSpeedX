@@ -1,48 +1,32 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <zk>
-<vlayout sclass="main-content">
+    <window apply="com.iispl.controllers.pages.NPCIController">
 
-    <label value="Deposit" sclass="page-title"/>
+        <include src="/components/header.zul"/>
+        <include src="/components/workflow-stepper.zul"/>
 
-    <separator height="12px"/>
+        <vlayout sclass="card" style="margin:20px;">
+            
+            <label value="NPCI Validation" style="font-size:18px;font-weight:bold"/>
+            <label value="Running validation checks for cheques..."/>
 
-    <vlayout sclass="card">
+            <separator/>
 
-        <label value="Make a Deposit" sclass="card-title"/>
-        <label value="Add funds to your account" sclass="card-sub"/>
+            <label value="✔ Account Verified"/>
+            <label value="✔ Balance Check"/>
+            <label value="✔ Duplicate Check"/>
 
-        <separator height="12px"/>
+            <separator/>
 
-        <!-- Depositor Name -->
-        <vlayout>
-            <label value="Name of Depositor" sclass="form-label"/>
-            <textbox value="@bind(vm.depositorName)"
-                     placeholder="Enter depositor name"
-                     sclass="form-input"
-                     width="100%"
-                     constraint="no empty"/>
+            <hlayout spacing="10px">
+                <button label="Previous"
+                        onClick='Executions.sendRedirect("/pages/batch.zul")'/>
+
+                <button id="nextBtn"
+                        label="Proceed to Final Status"
+                        sclass="btn-blue"/>
+            </hlayout>
+
         </vlayout>
 
-        <separator height="12px"/>
-
-        <!-- Amount -->
-        <vlayout>
-            <label value="Amount" sclass="form-label"/>
-            <textbox value="@bind(vm.amountStr)"
-                     placeholder="Enter amount"
-                     sclass="form-input"
-                     width="100%"
-                     constraint="/^[0-9,]*$/ : Only numbers allowed"/>
-        </vlayout>
-
-        <separator height="16px"/>
-
-        <button label="Deposit"
-                sclass="primary-btn"
-                disabled="@load(empty vm.amountStr)"
-                onClick="@command('deposit')"/>
-
-    </vlayout>
-
-</vlayout>
+    </window>
 </zk>

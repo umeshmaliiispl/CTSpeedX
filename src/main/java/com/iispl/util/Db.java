@@ -6,8 +6,10 @@ import java.sql.SQLException;
 
 public class Db {
 
-    // 🔹 Change these as per your setup
-    private static final String URL = "jdbc:postgresql://localhost:5432/JavaZk";
+   
+    private static final String URL = "jdbc:postgresql://localhost:5432/CTSpeedX";
+
+    
     private static final String USER = "postgres";
     private static final String PASSWORD = "4545";
     
