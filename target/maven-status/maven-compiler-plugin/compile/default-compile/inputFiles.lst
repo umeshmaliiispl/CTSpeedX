@@ -1,9 +1,0 @@
-/home/administrator/Desktop/Training/ZK/workspace/Banking_app/src/main/java/com/iispl/entity/Account.java
-/home/administrator/Desktop/Training/ZK/workspace/Banking_app/src/main/java/com/iispl/entity/Transaction.java
-/home/administrator/Desktop/Training/ZK/workspace/Banking_app/src/main/java/com/iispl/repository/AccountRepository.java
-/home/administrator/Desktop/Training/ZK/workspace/Banking_app/src/main/java/com/iispl/repository/AccountRepositoryImpl.java
-/home/administrator/Desktop/Training/ZK/workspace/Banking_app/src/main/java/com/iispl/repository/TransactionRepository.java
-/home/administrator/Desktop/Training/ZK/workspace/Banking_app/src/main/java/com/iispl/repository/TransactionRepositoryImpl.java
-/home/administrator/Desktop/Training/ZK/workspace/Banking_app/src/main/java/com/iispl/service/BankService.java
-/home/administrator/Desktop/Training/ZK/workspace/Banking_app/src/main/java/com/iispl/service/BankServiceImpl.java
-/home/administrator/Desktop/Training/ZK/workspace/Banking_app/src/main/java/com/iispl/viewmodel/DashboardViewModel.java

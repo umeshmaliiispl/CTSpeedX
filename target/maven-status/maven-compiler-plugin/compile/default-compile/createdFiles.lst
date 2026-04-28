@@ -1,9 +1,0 @@
-com/iispl/viewmodel/DashboardViewModel.class
-com/iispl/repository/AccountRepositoryImpl.class
-com/iispl/repository/AccountRepository.class
-com/iispl/repository/TransactionRepository.class
-com/iispl/entity/Account.class
-com/iispl/service/BankServiceImpl.class
-com/iispl/entity/Transaction.class
-com/iispl/service/BankService.class
-com/iispl/repository/TransactionRepositoryImpl.class
